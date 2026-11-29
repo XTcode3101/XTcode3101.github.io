@@ -188,6 +188,13 @@ With all the concepts in hand, it's time to pull them into a practical process. 
 
 Notice the order: we think about the **problem** first, then the **data** (state), and only then the **code** (nodes, edges). Designing state carefully from the start makes every later step much easier.
 
+## III. Hands-on Practice
+
+All the demo code for the concepts in this post lives in the [**XTcode3101/DemoLangchain**](https://github.com/XTcode3101/DemoLangchain) repo, which contains two notebooks:
+
+- [`DemoLangChain.ipynb`](https://github.com/XTcode3101/DemoLangchain/blob/main/DemoLangChain.ipynb): Model, Agent, Tool, Memory, Streaming, Structured Output, Human-in-the-loop.
+- [`DemoLangGraph.ipynb`](https://github.com/XTcode3101/DemoLangchain/blob/main/DemoLangGraph.ipynb): State/Node/Edge, Conditional Edge, ToolNode, Checkpoint, Store, Interrupt, Streaming.
+
 ---
 
 ## Conclusion
