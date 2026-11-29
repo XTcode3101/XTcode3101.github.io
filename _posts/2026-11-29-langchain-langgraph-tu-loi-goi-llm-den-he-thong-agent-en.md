@@ -1,5 +1,5 @@
 ---
-title: "From a Single LLM Call to a Full Agent System: Exploring LangChain & LangGraph"
+title: "LangChain & LangGraph Overview"
 description: "A tour of the core concepts of LangChain (Agent, Models, Messages, Tools, Memory, Streaming, Structured Output, HITL) and LangGraph (State, Nodes & Edges, Checkpoint, Store, Interrupt), plus 5 steps to build a workflow."
 date: 2026-11-29 15:00:00 +0700
 categories: [AI & Agent, LangChain]
@@ -17,7 +17,7 @@ Hello, fellow tech enthusiasts! Today we're taking a tour of two names that have
 
 ### I.1. What Is an Agent, and What Surrounds It?
 
-Let's start at the heart of it all: the **Agent**. Unlike a chatbot that takes a question and answers once, an agent is a system in which the model can **decide its own actions**, call tools, and repeat the cycle of **reasoning → acting → observing the result** until the task is done or a stop condition is reached.
+Let's start with the concept of an **Agent**. Unlike a chatbot that takes a question and answers once, an agent is a system in which the model can **decide its own actions**, call tools, and repeat the cycle of **reasoning → acting → observing the result** until the task is done or a stop condition is reached.
 
 The diagram below captures exactly that loop: a request goes into the model, the model decides to take an *action* by calling tools, the *observation* is fed back to the model — and the loop only ends when the model is confident enough to produce a *result*.
 
@@ -209,3 +209,11 @@ Looking back over the journey, the picture is quite clear:
 If your problem is just an agent calling a few tools, LangChain is enough. When you need many steps, many branches, multiple agents, or human approval midway, LangGraph will be a trustworthy companion.
 
 Thanks for reading this far! What about you — what are you using LangChain/LangGraph for, and what "stumbles" have you hit when designing state or handling memory? Let's share!
+
+---
+
+## References
+
+- [LangChain Docs](https://docs.langchain.com/)
+- [LangChain overview](https://docs.langchain.com/oss/python/langchain/overview)
+- [LangGraph overview](https://docs.langchain.com/oss/python/langgraph/overview)
