@@ -192,7 +192,7 @@ Nhờ có checkpoint, LangGraph làm được một việc rất đáng giá: d�
 
 ## III. Thực hành
 
-Toàn bộ code minh họa cho các khái niệm trong bài nằm ở repo [**XTcode3101/DemoLangchain**](https://github.com/XTcode3101/DemoLangchain), gồm hai notebook:
+Toàn bộ code minh họa cho các khái niệm trong bài nằm ở repo [**XTcode3101/DemoLangchain**](https://github.com/XTcode3101/study-langchain), gồm hai notebook:
 
 - [`DemoLangChain.ipynb`](https://github.com/XTcode3101/DemoLangchain/blob/main/DemoLangChain.ipynb): Model, Agent, Tool, Memory, Streaming, Structured Output, Human-in-the-loop.
 - [`DemoLangGraph.ipynb`](https://github.com/XTcode3101/DemoLangchain/blob/main/DemoLangGraph.ipynb): State/Node/Edge, Conditional Edge, ToolNode, Checkpoint, Store, Interrupt, Streaming.
