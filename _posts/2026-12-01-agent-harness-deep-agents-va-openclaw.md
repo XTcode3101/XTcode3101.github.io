@@ -1,9 +1,17 @@
 ---
-title: "Agent = Model + Harness: Mổ xẻ Deep Agents và cuộc đối chiếu với OpenClaw"
+title: "Agent = Model + Harness: Tổng quan Deep Agents"
 description: "Agent = Model + Harness: mổ xẻ 4 trụ cột Execution Environment, Context, Delegation, Steering của Deep Agents và so sánh với OpenClaw."
 date: 2026-12-01 07:20:00 +0700
-categories: [AI & Agent, LangChain]
-tags: [deep-agents, agent-harness, langchain, context-engineering, subagent, openclaw]
+categories:
+  - AI & Agent
+  - LangChain
+tags:
+  - deep-agents
+  - agent-harness
+  - langchain
+  - context-engineering
+  - subagent
+  - openclaw
 pin: false
 toc: true
 media_subpath: /assets/img/posts/
@@ -253,3 +261,10 @@ Hành trình mổ xẻ hôm nay có thể đúc kết lại trong vài điểm t
 - **Deep Agents và OpenClaw bổ trợ cho nhau**: một bên tối ưu "bên trong" vòng lặp agent, một bên lo "bên ngoài" — kênh giao tiếp, phiên và vận hành liên tục.
 
 Nếu anh em đang định xây một agent cho riêng mình, hãy bắt đầu bằng câu hỏi: harness của mình đã đủ bốn trụ cột chưa? Còn anh em thì sao — đang dùng Deep Agents, OpenClaw hay tự "chế" harness riêng? Để lại chia sẻ bên dưới để cùng thảo luận nhé. Hẹn gặp lại trong bài viết tiếp theo!
+
+---
+
+## Tài liệu tham khảo
+
+- [Deep Agents Overview — LangChain Docs](https://docs.langchain.com/oss/python/deepagents/overview)
+- [Tài liệu thực hành: study-deepagents (GitHub)](https://github.com/XTcode3101/study-deepagents)
