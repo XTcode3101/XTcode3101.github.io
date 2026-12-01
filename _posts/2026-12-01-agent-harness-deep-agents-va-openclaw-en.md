@@ -1,6 +1,6 @@
 ---
 title: "Agent = Model + Harness: Deep Agents Overview"
-description: "Agent = Model + Harness: dissecting the 4 pillars of Deep Agents (Execution Environment, Context, Delegation, Steering) and comparing with OpenClaw."
+description: "Agent = Model + Harness: dissecting the 4 pillars of Deep Agents — Execution Environment, Context, Delegation, and Steering."
 date: 2026-12-01 07:20:00 +0700
 categories:
   - AI & Agent
@@ -11,7 +11,6 @@ tags:
   - langchain
   - context-engineering
   - subagent
-  - openclaw
 pin: false
 toc: true
 media_subpath: /assets/img/posts/
@@ -212,43 +211,6 @@ Deep Agents supports **Human-in-the-Loop (HITL)** via LangGraph's interrupt mech
 
 Steering is especially valuable for operations with side effects or risk: sending emails, deleting data, modifying configurations, or acting on external systems. Beyond approvals, Steering also allows monitoring, adjusting, or stopping agents/subagents mid-flight, ensuring humans stay in control of complex workflows.
 
-## OpenClaw: Putting Deep Agents Side by Side
-
-Now that we understand Deep Agents' four pillars, it's fascinating to compare it with another name getting lots of attention: **OpenClaw** — an open-source personal AI assistant running on the user's own machine. At first glance the two may look similar, but the closer you look, the clearer it becomes that they operate at very different layers.
-
-### Similarities
-
-First, both share plenty of common "DNA":
-
-- **Both follow the Agent = Model + Harness model.** Both run a loop where the model calls tools, receives results, and repeats until done.
-- **Both provide tools and an execution environment.** Both support custom tools, MCP, file operations, and shell execution, and both can run in a sandbox (OpenClaw typically uses the `exec` tool for commands).
-- **Both use Skills** to load specialized instructions on demand (OpenClaw follows the AgentSkills standard).
-- **Both have Memory** so the agent retains information across sessions.
-- **Both handle long context**, such as via compaction.
-- **Both support subagents** to split work.
-- **Both include human oversight** for risky operations: Deep Agents via `interrupt_on`, OpenClaw via exec approval and tool-blocking hooks.
-
-### Differences
-
-Those similarities are only on the surface. The comparison table below highlights how their **nature and scope** diverge:
-
-| Criterion | Deep Agents | OpenClaw |
-|---|---|---|
-| Nature | Harness for the agent loop; a library for building agents | Gateway (background server) wrapping a harness |
-| Scope | Inside the agent loop: execution, context, delegation, steering | Also the outer layer: chat channels, sessions, routing, proactive runs |
-| Input | Prompts or calls from application code | Messages from chat apps (Telegram, Slack, WhatsApp, Zalo...), cron schedules, webhooks |
-| State | Depends on how the app configures backend and checkpointer | Sessions and transcripts durably stored in the Gateway (SQLite) |
-| Execution model | Runs when called by an application | Always-on, capable of self-triggering |
-| Agent loop | The harness itself is the loop | Built-in `openclaw` runtime, swappable with other harnesses (Codex, Copilot, Claude CLI) |
-| Extensibility | Via middleware, profiles, tools | Via plugin system (channels, providers, memory, harnesses, tools) |
-| Steering | Interrupt before running a tool (LangGraph HITL) | Inject messages mid-run (steer, interrupt), approve right in chat, tool-blocking hooks |
-| Default security | Depends on backend and permission config | Sandbox and exec approval off by default; requires deliberate hardening |
-| Devices | Out of scope | Has nodes (phone, computer) for camera, screen, location |
-
-### Takeaways
-
-Overall, the two systems sit at **different layers** rather than competing head-to-head. Deep Agents answers *"how should an agent reason, execute, and coordinate effectively"*. OpenClaw answers *"how does an agent become an always-on assistant that takes commands over chat and operates safely on the user's machine"*. And because OpenClaw allows swapping its runtime, in principle a Deep Agents-style harness could serve as the layer running underneath OpenClaw's Gateway.
-
 ---
 
 ## Conclusion
@@ -258,9 +220,8 @@ Today's deep dive boils down to a few key takeaways:
 - **Agent = Model + Harness**: the model handles reasoning, while the harness handles everything else needed to turn that reasoning into controlled action.
 - **Deep Agents structures the harness into 4 pillars** — Execution Environment, Context, Delegation, Steering — making agent development systematic rather than ad-hoc.
 - **Fighting context bloat is the common thread**: from on-demand Skills and targeted Retrieved Context to subagents isolating intermediate results.
-- **Deep Agents and OpenClaw complement each other**: one optimizes what happens "inside" the agent loop, while the other handles the "outside" — chat channels, sessions, and continuous operation.
 
-If you're planning to build your own agent, start with a simple question: does your harness cover all four pillars? What about you — are you using Deep Agents, OpenClaw, or rolling your own harness? Share your thoughts below to discuss. See you in the next post!
+If you're planning to build your own agent, start with a simple question: does your harness cover all four pillars? What about you — are you using Deep Agents or rolling your own harness? Share your thoughts below to discuss. See you in the next post!
 
 ---
 

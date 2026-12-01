@@ -16,7 +16,7 @@ pin: false
 toc: true
 ---
 
-Chào anh em yêu công nghệ! Nếu Tokenization là cánh cổng biến câu chữ thành những con số đầu vào, thì **Attention** chính là "trái tim" giúp mô hình ngôn ngữ hiểu được từ nào đang liên kết với từ nào giữa cả một biển ngữ cảnh. Khởi nguồn từ bài toán dịch máy neural năm 2014 rồi bùng nổ cùng kiến trúc Transformer năm 2017, cơ chế Attention đã liên tục tiến hóa để vừa thông minh hơn, vừa chạy nhanh và tiết kiệm bộ nhớ hơn trên GPU. Hôm nay, mình sẽ cùng anh em đi trọn vẹn hành trình đó — từ **Additive Attention**, **Self-Attention** cho tới **GQA**, **Sliding Window** và **Flash Attention**.
+Chào anh em yêu công nghệ! Nếu [Tokenization](./2026-12-01-Tổng%20quan%20Tokenization%20trong%20NLP.md) là cánh cổng biến câu chữ thành những con số đầu vào, thì **Attention** chính là "trái tim" giúp mô hình ngôn ngữ hiểu được từ nào đang liên kết với từ nào giữa cả một biển ngữ cảnh. Khởi nguồn từ bài toán dịch máy neural năm 2014 rồi bùng nổ cùng kiến trúc Transformer năm 2017, cơ chế Attention đã liên tục tiến hóa để vừa thông minh hơn, vừa chạy nhanh và tiết kiệm bộ nhớ hơn trên GPU. Hôm nay, mình sẽ cùng anh em đi trọn vẹn hành trình đó — từ **Additive Attention**, **Self-Attention** cho tới **GQA**, **Sliding Window** và **Flash Attention**.
 
 ---
 
@@ -289,7 +289,14 @@ Nhìn lại chặng đường của cơ chế Attention, mỗi bước tiến h�
 - **Disentangled Attention, GQA và Sliding Window** tinh chỉnh cấu trúc toán học để tách bạch vị trí, cắt giảm KV Cache và thu gọn phạm vi chú ý.
 - **Flash Attention** giải quyết bài toán từ góc nhìn hệ thống GPU — dùng **Tiling** và **Recomputation** để vừa giữ nguyên độ chính xác tuyệt đối, vừa hạ bộ nhớ xuống `O(N)`.
 
-Tuy nhiên, bản thân Self-Attention có một đặc tính thú vị: nếu bạn đảo lộn thứ tự các từ trong câu, kết quả Self-Attention thuần túy gần như không đổi vì nó "mù thứ tự". Làm thế nào để mô hình biết từ nào đứng trước, từ nào đứng sau — và mở rộng được tới hàng trăm nghìn token? Đó sẽ là câu chuyện của bài viết tiếp theo về **Positional Encoding**! Anh em cũng có thể ghé repo thực hành bên dưới để xem code chạy thực tế nhé.
+Tuy nhiên, bản thân Self-Attention có một đặc tính thú vị: nếu bạn đảo lộn thứ tự các từ trong câu, kết quả Self-Attention thuần túy gần như không đổi vì nó "mù thứ tự". Làm thế nào để mô hình biết từ nào đứng trước, từ nào đứng sau — và mở rộng được tới hàng trăm nghìn token? Đó sẽ là câu chuyện của bài viết tiếp theo về [**Positional Encoding**](./2026-12-01-positional-encoding-tu-sinusoidal-rope-den-long-context-va-qwen25.md)! Anh em cũng có thể ghé repo thực hành bên dưới để xem code chạy thực tế nhé.
+
+---
+
+## Đọc tiếp
+
+- **Bài tiếp theo:** [Positional Encoding: Từ Sinusoidal, RoPE đến mở rộng Long Context và kiến trúc Qwen 2.5](./2026-12-01-positional-encoding-tu-sinusoidal-rope-den-long-context-va-qwen25.md) — Giải bài toán thứ tự từ cho Self-Attention, mở rộng Long Context (PI, NTK-aware, YaRN) và ghép nối hoàn chỉnh kiến trúc Qwen 2.5.
+- **Bài trước:** [Tokenization trong NLP: Từ BPE, WordPiece đến Unigram](./2026-12-01-Tổng%20quan%20Tokenization%20trong%20NLP.md) — Cách biến văn bản thô thành chuỗi Token IDs đầu vào cho mô hình.
 
 ---
 

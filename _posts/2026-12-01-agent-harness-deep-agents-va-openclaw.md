@@ -1,6 +1,6 @@
 ---
 title: "Agent = Model + Harness: Tổng quan Deep Agents"
-description: "Agent = Model + Harness: mổ xẻ 4 trụ cột Execution Environment, Context, Delegation, Steering của Deep Agents và so sánh với OpenClaw."
+description: "Agent = Model + Harness: mổ xẻ 4 trụ cột Execution Environment, Context, Delegation và Steering của Deep Agents."
 date: 2026-12-01 07:20:00 +0700
 categories:
   - AI & Agent
@@ -11,7 +11,6 @@ tags:
   - langchain
   - context-engineering
   - subagent
-  - openclaw
 pin: false
 toc: true
 media_subpath: /assets/img/posts/
@@ -212,43 +211,6 @@ Deep Agents hỗ trợ **Human-in-the-Loop (HITL)** thông qua cơ chế interru
 
 Steering đặc biệt hữu ích với các thao tác có side effect hoặc rủi ro: gửi email, xóa dữ liệu, thay đổi cấu hình hay thực hiện hành động trên hệ thống bên ngoài. Ngoài việc phê duyệt, Steering còn cho phép theo dõi, điều chỉnh hoặc dừng agent/subagent giữa chừng, giúp con người luôn nắm quyền kiểm soát đối với những workflow phức tạp.
 
-## OpenClaw: đặt Deep Agents lên bàn cân
-
-Hiểu rõ bốn trụ cột của Deep Agents rồi, sẽ rất thú vị nếu ta đặt nó cạnh một cái tên đang rất được chú ý: **OpenClaw** — trợ lý AI cá nhân mã nguồn mở chạy trên máy của chính người dùng. Thoạt nhìn hai hệ thống có vẻ giống nhau, nhưng càng soi kỹ càng thấy chúng đứng ở những tầng rất khác nhau.
-
-### Điểm giống
-
-Trước hết, cả hai chia sẻ khá nhiều "ADN" chung:
-
-- **Cùng dựa trên mô hình Agent = Model + Harness.** Cả hai đều có vòng lặp model gọi tool, nhận kết quả, rồi lặp lại đến khi xong việc.
-- **Cùng có công cụ và môi trường thực thi.** Cả hai hỗ trợ tool tùy chỉnh, MCP, thao tác file và shell, và đều chạy được trong sandbox (OpenClaw thường dùng tool `exec` để chạy lệnh).
-- **Cùng dùng Skills** để nạp hướng dẫn chuyên biệt theo nhu cầu (OpenClaw theo chuẩn AgentSkills).
-- **Cùng có Memory** để agent nhớ thông tin qua nhiều phiên.
-- **Cùng có cơ chế xử lý context dài**, như compaction.
-- **Cùng hỗ trợ subagent** để chia việc.
-- **Cùng có kiểm soát của con người** với thao tác rủi ro: Deep Agents qua `interrupt_on`, OpenClaw qua exec approval và hook chặn tool.
-
-### Điểm khác
-
-Nhưng điểm giống chỉ là bề mặt. Bảng so sánh dưới đây cho thấy sự khác biệt nằm ở chính **bản chất và phạm vi** của từng hệ thống:
-
-| Tiêu chí | Deep Agents | OpenClaw |
-|---|---|---|
-| Bản chất | Harness cho vòng lặp agent, là thư viện để xây agent | Gateway (server chạy nền) bao quanh một harness |
-| Phạm vi | Bên trong vòng lặp agent: execution, context, delegation, steering | Cả lớp bên ngoài vòng lặp: kênh chat, phiên, định tuyến, chạy chủ động |
-| Đầu vào | Prompt hoặc lời gọi từ code của ứng dụng | Tin nhắn từ các app chat (Telegram, Slack, WhatsApp, Zalo...), lịch cron, webhook |
-| Trạng thái | Phụ thuộc cách ứng dụng cấu hình backend và checkpointer | Phiên và transcript lưu bền vững trong Gateway (SQLite) |
-| Cách chạy | Chạy khi ứng dụng gọi | Chạy liên tục (always-on), tự kích hoạt được |
-| Vòng lặp agent | Harness chính là vòng lặp | Có runtime `openclaw` tích hợp, và thay được bằng harness khác (Codex, Copilot, Claude CLI) |
-| Mở rộng | Qua middleware, profile, tool | Qua hệ plugin (kênh, provider, memory, harness, tool) |
-| Steering | Ngắt trước khi chạy tool (HITL của LangGraph) | Chen tin nhắn giữa chừng (steer, interrupt), duyệt ngay trong chat, hook chặn tool |
-| Bảo mật mặc định | Tùy cấu hình backend và permission | Sandbox và exec approval tắt mặc định, cần cứng hóa có chủ đích |
-| Thiết bị | Không thuộc phạm vi | Có node (điện thoại, máy tính) cho camera, màn hình, vị trí |
-
-### Nhận xét
-
-Nhìn tổng thể, hai hệ thống nằm ở **hai tầng khác nhau** chứ không cạnh tranh trực tiếp. Deep Agents trả lời câu hỏi *"làm sao để agent suy luận, thực thi và phối hợp tốt"*. Còn OpenClaw trả lời câu hỏi *"làm sao để agent trở thành một trợ lý chạy liên tục, nhận lệnh qua chat và hoạt động an toàn trên máy của người dùng"*. Và vì OpenClaw cho phép thay runtime, về nguyên tắc một harness kiểu Deep Agents hoàn toàn có thể trở thành lớp nằm bên dưới Gateway của OpenClaw.
-
 ---
 
 ## Lời kết
@@ -258,9 +220,8 @@ Hành trình mổ xẻ hôm nay có thể đúc kết lại trong vài điểm t
 - **Agent = Model + Harness**: model lo suy luận, còn harness lo mọi thứ còn lại để suy luận đó biến thành hành động có kiểm soát.
 - **Deep Agents tổ chức harness thành 4 trụ cột** — Execution Environment, Context, Delegation, Steering — giúp việc xây agent trở nên có hệ thống thay vì chắp vá.
 - **Chống context bloat là sợi chỉ đỏ xuyên suốt**: từ Skills nạp theo nhu cầu, Retrieved Context chỉ lấy thứ cần thiết, đến subagent cô lập kết quả trung gian.
-- **Deep Agents và OpenClaw bổ trợ cho nhau**: một bên tối ưu "bên trong" vòng lặp agent, một bên lo "bên ngoài" — kênh giao tiếp, phiên và vận hành liên tục.
 
-Nếu anh em đang định xây một agent cho riêng mình, hãy bắt đầu bằng câu hỏi: harness của mình đã đủ bốn trụ cột chưa? Còn anh em thì sao — đang dùng Deep Agents, OpenClaw hay tự "chế" harness riêng? Để lại chia sẻ bên dưới để cùng thảo luận nhé. Hẹn gặp lại trong bài viết tiếp theo!
+Nếu anh em đang định xây một agent cho riêng mình, hãy bắt đầu bằng câu hỏi: harness của mình đã đủ bốn trụ cột chưa? Còn anh em thì sao — đang dùng Deep Agents hay tự "chế" harness riêng? Để lại chia sẻ bên dưới để cùng thảo luận nhé. Hẹn gặp lại trong bài viết tiếp theo!
 
 ---
 

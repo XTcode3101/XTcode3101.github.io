@@ -186,6 +186,13 @@ Tóm lại, Tokenization không chỉ là bước "cắt chữ thành số" mà 
 
 ---
 
+## Đọc tiếp
+
+- **Bài tiếp theo:** [Attention là gì?](./2026-12-01-attention-la-gi.md) — Sau khi văn bản đã được cắt thành chuỗi Token IDs, các token "nhìn" và kết nối ngữ cảnh với nhau như thế nào từ Additive, Self-Attention đến GQA và Flash Attention?
+- **Phần 3 cùng chuỗi:** [Positional Encoding: Từ Sinusoidal, RoPE đến mở rộng Long Context và kiến trúc Qwen 2.5](./2026-12-01-positional-encoding-tu-sinusoidal-rope-den-long-context-va-qwen25.md) — Cách đưa thông tin vị trí vào Transformer và mảnh ghép hoàn thiện kiến trúc Qwen 2.5.
+
+---
+
 ## Tài liệu tham khảo
 
 - [Tài liệu thực hành: study-pretrain-qwen (GitHub)](https://github.com/XTcode3101/study-pretrain-qwen)

@@ -16,7 +16,7 @@ pin: false
 toc: true
 ---
 
-Chào anh em yêu công nghệ! Ở hai bài trước, chúng ta đã đi qua **Tokenization** (cắt văn bản thành số) và **Attention** (cơ chế giúp các token giao tiếp song song với nhau). Nhưng có một điểm rất thú vị ở Self-Attention thuần túy: nếu bạn đảo lộn thứ tự các từ trong câu *"Mèo đuổi chuột"* thành *"Chuột đuổi mèo"*, phép tính tích vô hướng giữa các vector không hề tự biết từ nào đứng trước, từ nào đứng sau! Để Transformer cảm nhận được trật tự câu, ta cần **Positional Encoding**. Hôm nay, mình sẽ cùng anh em khám phá hành trình từ **Sinusoidal**, **Learned Embeddings** đến **RoPE**, cách mở rộng ngữ cảnh siêu dài (**PI**, **NTK-aware**, **YaRN**), và cuối cùng xem mọi mảnh ghép hội tụ ra sao trong kiến trúc **Qwen 2.5**.
+Chào anh em yêu công nghệ! Ở hai bài trước, chúng ta đã đi qua [**Tokenization**](./2026-12-01-Tổng%20quan%20Tokenization%20trong%20NLP.md) (cắt văn bản thành số) và [**Attention**](./2026-12-01-attention-la-gi.md) (cơ chế giúp các token giao tiếp song song với nhau). Nhưng có một điểm rất thú vị ở Self-Attention thuần túy: nếu bạn đảo lộn thứ tự các từ trong câu *"Mèo đuổi chuột"* thành *"Chuột đuổi mèo"*, phép tính tích vô hướng giữa các vector không hề tự biết từ nào đứng trước, từ nào đứng sau! Để Transformer cảm nhận được trật tự câu, ta cần **Positional Encoding**. Hôm nay, mình sẽ cùng anh em khám phá hành trình từ **Sinusoidal**, **Learned Embeddings** đến **RoPE**, cách mở rộng ngữ cảnh siêu dài (**PI**, **NTK-aware**, **YaRN**), và cuối cùng xem mọi mảnh ghép hội tụ ra sao trong kiến trúc **Qwen 2.5**.
 
 ---
 
@@ -57,7 +57,7 @@ Một hướng tiếp cận khác — được dùng phổ biến trong **BERT**
 
 Cách này hoạt động bằng cách cộng trực tiếp vector vị trí học được vào word embedding. Nó thường cho kết quả rất tốt khi độ dài chuỗi (*sequence length*) cố định trong phạm vi đã huấn luyện, nhưng lại **không tổng quát tốt** khi gặp chuỗi dài hơn lúc train và khá khó diễn giải.
 
-*(Ngoài hai cách trên, một hướng khác như DeBERTa chọn giữ nguyên embedding nội dung rồi tách riêng thông tin vị trí tương đối vào phép tính **Disentangled Attention** — phần này mình đã phân tích chi tiết ở bài viết về Attention.)*
+*(Ngoài hai cách trên, một hướng khác như DeBERTa chọn giữ nguyên embedding nội dung rồi tách riêng thông tin vị trí tương đối vào phép tính **Disentangled Attention** — phần này mình đã phân tích chi tiết ở bài [Attention là gì?](./2026-12-01-attention-la-gi.md).)*
 
 ---
 
@@ -233,6 +233,13 @@ Vậy là chúng ta đã khép lại trọn vẹn bộ 3 bài viết giải ph�
 - Đến **Positional Encoding** (Sinusoidal, RoPE, PI/NTK/YaRN) cùng **RMSNorm** và **SwiGLU** để định hình nên kiến trúc chuẩn mực như **Qwen 2.5**.
 
 Lý thuyết chỉ thực sự "ngấm" khi anh em tự tay viết code và chạy thử từng thành phần. Toàn bộ mã nguồn thực hành cho cả 3 phần này đã được mình tổng hợp trong repo bên dưới — anh em hãy clone về vọc thử và cùng thảo luận nhé!
+
+---
+
+## Đọc thêm trong chuỗi bài viết
+
+- **Phần 1:** [Tokenization trong NLP: Từ BPE, WordPiece đến Unigram](./2026-12-01-Tổng%20quan%20Tokenization%20trong%20NLP.md) — Cánh cổng biến văn bản thành chuỗi số với BPE, WordPiece và Unigram.
+- **Phần 2:** [Attention là gì?](./2026-12-01-attention-la-gi.md) — Hành trình từ Additive, Self-Attention đến GQA và Flash Attention trên GPU.
 
 ---
 
