@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="pen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <!-- Squircle background -->
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bg)"/>
+  <!-- Subtle book cover base -->
+  <path d="M84 166 C138 148, 204 154, 256 182 C308 154, 374 148, 428 166 L428 386 C374 368, 308 374, 256 402 C204 374, 138 368, 84 386 Z" fill="#93c5fd" opacity="0.35"/>
+  <!-- Left page -->
+  <path d="M96 146 C148 128, 208 136, 250 166 L250 378 C208 350, 148 342, 96 360 Z" fill="#ffffff"/>
+  <!-- Right page -->
+  <path d="M416 146 C364 128, 304 136, 262 166 L262 378 C304 350, 364 342, 416 360 Z" fill="#f8fafc"/>
+  <!-- Page lines (left) -->
+  <path d="M128 202 C164 192, 198 196, 224 210" stroke="#94a3b8" stroke-width="14" stroke-linecap="round" fill="none"/>
+  <path d="M128 248 C164 238, 198 242, 224 256" stroke="#94a3b8" stroke-width="14" stroke-linecap="round" fill="none"/>
+  <path d="M128 294 C164 284, 198 288, 224 302" stroke="#94a3b8" stroke-width="14" stroke-linecap="round" fill="none"/>
+  <!-- Fountain pen nib / pencil angled cleanly across right page -->
+  <g transform="translate(332, 214) rotate(35)">
+    <!-- Pen body -->
+    <rect x="-26" y="-120" width="52" height="140" rx="12" fill="url(#pen)" stroke="#1e293b" stroke-width="10"/>
+    <!-- Pen cap band -->
+    <rect x="-26" y="-92" width="52" height="18" fill="#fef08a"/>
+    <!-- Pen tip cone -->
+    <polygon points="-26,20 26,20 0,74" fill="#fde68a" stroke="#1e293b" stroke-width="10" stroke-linejoin="round"/>
+    <!-- Graphite/nib point -->
+    <polygon points="-9,54 9,54 0,74" fill="#1e293b"/>
+  </g>
+</svg>
