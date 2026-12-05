@@ -143,13 +143,6 @@ Tài liệu thực hành của bài nằm trong repo công khai của mình: [XT
 - [docs/suspendable](https://github.com/earendil-works/pi/tree/main/packages/durable/docs/suspendable): task có thể tạm dừng, nền của sleep/wait trong tool.
 - [Repo earendil-works/pi](https://github.com/earendil-works/pi) (monorepo, Pi Durable nằm ở `packages/durable`).
 
-**Hướng dẫn thực hành**
-
-- [Durable Coding Agent, Hatchet Docs](https://docs.hatchet.run/cookbooks/pi-durable-coding-agent).
-- [Pi, Cloudflare Agents docs](https://developers.cloudflare.com/agents/harnesses/pi/) và [changelog 2026-10-02](https://developers.cloudflare.com/changelog/post/2026-10-02-pi-harness/).
-- [How to build agents that survive crashes with Pi Durable](https://flaviocopes.com/pi-durable/), Flavio Copes.
-- [Scheduling Work with Pi, Vercel Docs](https://vercel.com/docs/schedules/agents/pi): đây là `durable-harness/pi` của Vercel, khác với Scheduler nội bộ của Pi Durable.
-
 **Bài phân tích và thảo luận**
 
 - [making every harness durable](https://vercel.com/blog/making-every-harness-durable), Vercel.

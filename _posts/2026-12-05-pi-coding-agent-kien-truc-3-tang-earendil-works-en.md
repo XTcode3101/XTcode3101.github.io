@@ -1,5 +1,5 @@
 ---
-title: "Pi Coding Agent: The 3-Layer Architecture of a Minimalist Coding Assistant"
+title: "Pi Coding Agent Overview"
 description: "Dissecting Earendil Works' Pi Coding Agent through its 3 layers, Pi AI, Pi Agent Core and Pi Coding Agent: the Agent Loop, hooks, built-in tools and compaction."
 date: 2026-12-05 09:00:00 +0700
 categories:

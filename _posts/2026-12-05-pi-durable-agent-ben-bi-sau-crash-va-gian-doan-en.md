@@ -143,13 +143,6 @@ The hands-on material for this post is in my public repo: [XTcode3101/study-pi-d
 - [docs/suspendable](https://github.com/earendil-works/pi/tree/main/packages/durable/docs/suspendable): suspendable tasks, the basis of sleep/wait in tools.
 - [earendil-works/pi repo](https://github.com/earendil-works/pi) (monorepo, Pi Durable lives in `packages/durable`).
 
-**Hands-on guides**
-
-- [Durable Coding Agent, Hatchet Docs](https://docs.hatchet.run/cookbooks/pi-durable-coding-agent).
-- [Pi, Cloudflare Agents docs](https://developers.cloudflare.com/agents/harnesses/pi/) and the [2026-10-02 changelog](https://developers.cloudflare.com/changelog/post/2026-10-02-pi-harness/).
-- [How to build agents that survive crashes with Pi Durable](https://flaviocopes.com/pi-durable/) by Flavio Copes.
-- [Scheduling Work with Pi, Vercel Docs](https://vercel.com/docs/schedules/agents/pi): this is Vercel's `durable-harness/pi`, different from Pi Durable's own Scheduler.
-
 **Analysis and discussion**
 
 - [making every harness durable](https://vercel.com/blog/making-every-harness-durable), Vercel.
