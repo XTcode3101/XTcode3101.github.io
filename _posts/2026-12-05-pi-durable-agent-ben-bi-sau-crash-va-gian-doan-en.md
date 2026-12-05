@@ -130,14 +130,7 @@ flowchart TD
 
 ### Hands-on with Pi Durable
 
-The best way to remember is still to run it yourself. I've gathered the hands-on material, the report and a curated list of resources into a public repo: [XTcode3101/study-pi-durable](https://github.com/XTcode3101/study-pi-durable).
-
-A suggested path:
-
-1. Read the [Pi Durable README](https://github.com/earendil-works/pi/blob/main/packages/durable/README.md) (Quick Start and Concepts) to get the framework.
-2. Read the [`docs/spec.md` specification](https://github.com/earendil-works/pi/blob/main/packages/durable/docs/spec.md) to understand the Session, Storage and Task contracts and the commit rules.
-3. Run a sample agent with `Harness.open`, `root()`, `submit()` and `wait()` following the Quick Start, then kill the process midway and reopen it to observe recovery.
-4. For real operation, see how to run Pi Durable in [Hatchet](https://docs.hatchet.run/cookbooks/pi-durable-coding-agent). Note that Pi Durable has no cross-process locking, so each storage needs exactly one owner.
+The hands-on material for this post is in my public repo: [XTcode3101/study-pi-durable](https://github.com/XTcode3101/study-pi-durable).
 
 ### References
 

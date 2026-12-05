@@ -218,13 +218,7 @@ Về cơ chế kích hoạt: khi context vượt ngưỡng tối đa, hệ thố
 
 ### Thực hành cùng Pi
 
-Đọc kiến trúc xong, cách nhớ lâu nhất là tự tay chạy lại. Mình đã gom tài liệu thực hành, report chi tiết, danh sách tài liệu chọn lọc và các sơ đồ (file `.drawio`) của Agent Loop cũng như kiến trúc Coding Agent vào một repo công khai: [XTcode3101/study-pi-earendil](https://github.com/XTcode3101/study-pi-earendil).
-
-Gợi ý lộ trình thực hành:
-
-1. Dùng bảng package trong [README gốc](https://github.com/earendil-works/pi/blob/v1.0.0/README.md) để chọn tầng phù hợp: chỉ gọi LLM (`pi-ai`), tự xây agent có tool (`pi-agent-core`) hay dùng coding session có sẵn (`pi-coding-agent`).
-2. Mở [`agent-loop.ts`](https://github.com/earendil-works/pi/blob/v1.0.0/packages/agent/src/agent-loop.ts) và lần theo yêu cầu "đọc README rồi tóm tắt": ghi lại hai lượt gọi model và kết quả đọc tệp nằm giữa chúng.
-3. Làm theo [ví dụ SDK](https://github.com/earendil-works/pi/blob/v1.0.0/packages/coding-agent/docs/sdk.md): tạo session bằng `createAgentSession()`, gửi câu hỏi bằng `session.prompt()`, lấy văn bản qua `getLastAssistantText()` và gọi `dispose()` trong `finally`. Sau đó đối chiếu các event nhận được với văn bản cuối cùng.
+Tài liệu thực hành của bài nằm trong repo công khai của mình: [XTcode3101/study-pi-earendil](https://github.com/XTcode3101/study-pi-earendil).
 
 ### Tài liệu tham khảo
 

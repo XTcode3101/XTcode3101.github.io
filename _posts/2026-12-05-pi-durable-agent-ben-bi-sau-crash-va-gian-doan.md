@@ -130,14 +130,7 @@ flowchart TD
 
 ### Thực hành cùng Pi Durable
 
-Cách nhớ lâu nhất vẫn là tự chạy thử. Mình đã gom tài liệu thực hành, report và danh sách tài liệu chọn lọc vào một repo công khai: [XTcode3101/study-pi-durable](https://github.com/XTcode3101/study-pi-durable).
-
-Gợi ý lộ trình:
-
-1. Đọc [README của Pi Durable](https://github.com/earendil-works/pi/blob/main/packages/durable/README.md) (Quick Start và mục Concepts) để nắm khung.
-2. Đọc [đặc tả `docs/spec.md`](https://github.com/earendil-works/pi/blob/main/packages/durable/docs/spec.md) để hiểu hợp đồng Session, Storage và Task cùng quy tắc commit.
-3. Chạy thử một agent với `Harness.open`, `root()`, `submit()` và `wait()` theo Quick Start, rồi thử tắt tiến trình giữa chừng và mở lại để quan sát cơ chế phục hồi.
-4. Muốn vận hành thật, xem cách chạy Pi Durable trong [Hatchet](https://docs.hatchet.run/cookbooks/pi-durable-coding-agent). Lưu ý Pi Durable không có khóa liên tiến trình, nên mỗi storage cần đúng một owner.
+Tài liệu thực hành của bài nằm trong repo công khai của mình: [XTcode3101/study-pi-durable](https://github.com/XTcode3101/study-pi-durable).
 
 ### Tài liệu tham khảo
 

@@ -218,13 +218,7 @@ As for the trigger: when the context exceeds the maximum, the system calls a sub
 
 ### Hands-on with Pi
 
-The best way to remember an architecture is to run it yourself. I've gathered the hands-on material, a detailed report, a curated list of resources and the diagrams (`.drawio` files) of the Agent Loop and the Coding Agent architecture into a public repo: [XTcode3101/study-pi-earendil](https://github.com/XTcode3101/study-pi-earendil).
-
-A suggested hands-on path:
-
-1. Use the package table in the [root README](https://github.com/earendil-works/pi/blob/v1.0.0/README.md) to pick the right layer: just calling LLMs (`pi-ai`), building your own agent with tools (`pi-agent-core`), or using a ready-made coding session (`pi-coding-agent`).
-2. Open [`agent-loop.ts`](https://github.com/earendil-works/pi/blob/v1.0.0/packages/agent/src/agent-loop.ts) and trace the request "read the README and summarize it": note the two model calls and the file-read result sitting between them.
-3. Follow the [SDK example](https://github.com/earendil-works/pi/blob/v1.0.0/packages/coding-agent/docs/sdk.md): create a session with `createAgentSession()`, send a question with `session.prompt()`, get the text via `getLastAssistantText()` and call `dispose()` in a `finally` block. Then compare the events you receive with the final text.
+The hands-on material for this post is in my public repo: [XTcode3101/study-pi-earendil](https://github.com/XTcode3101/study-pi-earendil).
 
 ### References
 
